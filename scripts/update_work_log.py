@@ -5,7 +5,7 @@ jours (par défaut 7, le plan gratuit WakaTime ne garde que 14 jours), regroupe
 les durées en plages de travail et régénère un fichier Markdown par mois.
 
 Variables d'environnement :
-  WAKATIME_API_KEY   clé API WakaTime (secret du dépôt)
+  WAKATIME_API_KEY   jeton OAuth WakaTime (waka_tok_..., secret du dépôt)
   WORK_LOG_DAYS      nombre de jours à resynchroniser (défaut 7)
   WORK_LOG_TZ        fuseau horaire d'affichage (défaut Africa/Douala)
   WORK_LOG_HIDE      projets à masquer, séparés par des virgules
@@ -38,7 +38,12 @@ def api_get(path: str, **params: str) -> dict:
     key = os.environ["WAKATIME_API_KEY"].strip()
     query = "&".join(f"{k}={v}" for k, v in params.items())
     req = urllib.request.Request(f"{API}/{path}?{query}")
-    req.add_header("Authorization", "Basic " + base64.b64encode(key.encode()).decode())
+    # Jeton OAuth WakaTime (waka_tok_...) : en-tête Bearer. Une clé API classique
+    # est en écriture seule et ne peut pas lire les stats.
+    if key.startswith("waka_tok_"):
+        req.add_header("Authorization", f"Bearer {key}")
+    else:
+        req.add_header("Authorization", "Basic " + base64.b64encode(key.encode()).decode())
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
 
