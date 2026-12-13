@@ -43,6 +43,13 @@ systems, banking data and decision support.
 ## Coding activity
 
 <!--START_SECTION:waka-->
+
+```txt
+From: 05 December 2026 - To: 12 December 2026
+
+No activity tracked
+```
+
 <!--END_SECTION:waka-->
 
 Daily hours and work sessions: [work log](work-log/README.md) (updated every night from WakaTime).
